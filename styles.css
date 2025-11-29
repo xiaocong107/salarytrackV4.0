@@ -1,0 +1,303 @@
+:root {
+    --color-bg: #121212; 
+    --color-surface: #1e1e1e;
+    --color-text-primary: #e0e0e0; 
+    --color-text-secondary: #909090; 
+    --color-accent: #6200ee; 
+    --color-success: #03dac6; 
+    --color-danger: #cf6679; 
+    --color-warning: #ffcc80; 
+    --color-net-salary: #f1c40f; 
+    --nav-height: 60px;
+    --input-bg: #2c2c2c;
+    --input-border: #444;
+    --input-focus-shadow: rgba(98, 0, 238, 0.25);
+}
+
+/* 確保 App 體驗 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: 0; 
+    display: flex;
+    justify-content: center;
+    overscroll-behavior-y: none; 
+}
+
+.container {
+    max-width: 600px; 
+    width: 100%;
+    padding-bottom: calc(var(--nav-height) + 20px); 
+    padding-top: 10px; 
+    box-sizing: border-box; 
+    min-height: 100vh;
+}
+
+/* =========================================
+   核心輸入元件美化
+   ========================================= */
+input[type="text"],
+input[type="number"],
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--input-focus-shadow);
+    background-color: #333;
+}
+
+select {
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23909090%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.8em auto;
+    padding-right: 2.5em;
+}
+
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+input[type=number] { -moz-appearance: textfield; }
+::placeholder { color: #555; }
+
+
+/* ------------------------------------- */
+/* 頁面切換相關樣式 */
+/* ------------------------------------- */
+.page { padding: 0 10px; }
+.page.hidden { display: none !important; }
+
+/* ------------------------------------- */
+/* 頂部總結區 */
+/* ------------------------------------- */
+.top-summary-bar {
+    background: var(--color-surface);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+h1 { font-size: 1.4em; margin: 0 0 15px 0; color: var(--color-text-primary); font-weight: 600; }
+h2 { font-size: 1.2em; border-bottom: 1px solid #333; padding-bottom: 8px; margin-top: 0; margin-bottom: 15px; color: var(--color-text-primary); }
+h3 { font-size: 1em; color: var(--color-warning); margin-top: 20px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.summary-grid { display: flex; justify-content: space-between; gap: 8px; }
+.sum-card { background: #252525; border-radius: 8px; padding: 12px 5px; flex: 1; text-align: center; border: 1px solid #333; }
+.sum-card p { font-size: 0.75em; color: var(--color-text-secondary); margin: 0 0 4px 0; }
+.sum-card .value { font-size: 1.1em; font-weight: bold; display: block; }
+.primary-color { color: var(--color-accent); }
+.secondary-color { color: var(--color-success); }
+.net-salary-color { color: var(--color-net-salary); } 
+
+/* ------------------------------------- */
+/* 底部導航列樣式 */
+/* ------------------------------------- */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #1a1a1a; 
+    border-top: 1px solid #333;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    max-width: 600px; margin: 0 auto;
+}
+.nav-item {
+    background: transparent;
+    border: none;
+    color: #666;
+    padding: 5px 10px;
+    font-size: 0.9em;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+    flex-grow: 1;
+}
+.nav-item.active { color: var(--color-accent); transform: scale(1.05); }
+
+/* ------------------------------------- */
+/* 日曆區 */
+/* ------------------------------------- */
+.calendar-section {
+    background: var(--color-surface);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.calendar-section h2 { border-left: 4px solid var(--color-accent); padding-left: 10px; }
+.calendar-nav { display: flex; justify-content: space-between; margin-bottom: 15px; }
+.nav-button {
+    background: #333;
+    color: var(--color-accent);
+    border: 1px solid #444;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-weight: bold; color: var(--color-text-secondary); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #333; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.calendar-day {
+    aspect-ratio: 1 / 1.1;
+    background-color: #252525;
+    border-radius: 6px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    cursor: pointer;
+    border: 1px solid transparent;
+    overflow: hidden;
+    transition: transform 0.1s;
+}
+.calendar-day.selected { border: 2px solid var(--color-accent); background-color: #333; }
+.day-number { font-size: 0.9em; font-weight: bold; margin-bottom: 2px; color: var(--color-text-primary); }
+.day-info { font-size: 0.7em; line-height: 1.2; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-info.salary { color: var(--color-net-salary); font-weight: bold;}
+.day-work { border-left: 3px solid var(--color-success); padding-left: 3px; }
+.day-leave { background-color: rgba(207, 102, 121, 0.15); color: var(--color-danger); width: 100%; text-align: center; border-radius: 2px;}
+.day-off { background-color: rgba(255, 204, 128, 0.1); color: var(--color-warning); width: 100%; text-align: center; border-radius: 2px;}
+.calendar-day.empty { background: transparent; border: none; cursor: default; }
+
+/* ------------------------------------- */
+/* 編輯面板 */
+/* ------------------------------------- */
+.edit-panel {
+    background: var(--color-surface);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border-top: 3px solid var(--color-accent);
+}
+#currentLogInfo { padding: 10px; background: #252525; border-radius: 6px; margin-bottom: 15px; font-size: 0.95em; line-height: 1.5; border: 1px solid #333; }
+.input-group { display: flex; flex-direction: column; margin-bottom: 15px; }
+.input-group label { font-size: 0.9em; color: var(--color-text-secondary); margin-bottom: 8px; font-weight: 500;}
+.stepper-inputs { display: flex; gap: 15px; margin-bottom: 20px; }
+.stepper-inputs .input-group { flex: 1; margin-bottom: 0; }
+.stepper-inputs input { text-align: center; font-size: 1.2em; font-weight: bold; }
+.action-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.action-buttons button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.95em; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.btn-save { background-color: var(--color-success); color: #000; }
+.btn-leave { background-color: #333; color: var(--color-text-primary); border: 1px solid #555; }
+.btn-clear { background-color: var(--color-danger); color: white; }
+
+/* ------------------------------------- */
+/* 設定頁 & 歷史頁 */
+/* ------------------------------------- */
+.settings-panel, .history-page {
+    background: var(--color-surface);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.settings-content { padding-top: 10px; }
+
+.jobs-input-group {
+    background: #252525;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.job-card {
+    background: #2a2a2a;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.job-name { font-size: 1.1em; color: white; }
+.btn-delete { background: transparent; color: #888; border: 1px solid #555; padding: 5px 10px; border-radius: 4px; font-size: 0.8em; }
+
+.history-grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 15px; }
+.history-month-card {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    border-top: 4px solid var(--color-accent);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+.card-title { font-weight: bold; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px dashed #444; }
+.card-detail { font-size: 0.85em; color: #aaa; margin-bottom: 2px; }
+.card-net { margin-top: 8px; padding-top: 5px; border-top: 1px solid #444; text-align: right; }
+.card-net strong { color: var(--color-net-salary); font-size: 1.2em; }
+.deduction-input-section { background: #252525; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #333; }
+
+/* ------------------------------------- */
+/* 按鈕修復專區 (History Buttons) */
+/* ------------------------------------- */
+.history-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* 儲存按鈕 (主功能) */
+#saveMonthlySummaryBtn, #addNewJobBtn {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(135deg, var(--color-accent), #4a148c);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(98, 0, 238, 0.3);
+    transition: transform 0.1s;
+}
+#saveMonthlySummaryBtn:active, #addNewJobBtn:active { transform: scale(0.98); }
+
+/* 清除按鈕 (次要/危險) */
+#clearHistoryBtn {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    border: 2px solid var(--color-danger);
+    color: var(--color-danger);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#clearHistoryBtn:active { background-color: rgba(207, 102, 121, 0.1); }
